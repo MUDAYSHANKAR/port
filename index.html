@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uday Shankar - Full Stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+            color: var(--color-text-primary, #1a1a1a);
+            background: var(--color-background-primary, #ffffff);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            border-bottom: 2px solid var(--color-border-tertiary, #e0e0e0);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-content h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .header-content p {
+            color: var(--color-text-secondary, #666);
+            margin-bottom: 1rem;
+            font-size: 15px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 14px;
+        }
+
+        .contact-links a {
+            color: #0066cc;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-links a:hover {
+            color: #0052a3;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: var(--color-text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--color-border-tertiary);
+        }
+
+        .summary-text {
+            color: var(--color-text-secondary, #555);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--color-text-primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            background: var(--color-background-secondary, #f5f5f5);
+            color: var(--color-text-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 13px;
+            border: 1px solid var(--color-border-tertiary);
+        }
+
+        .job {
+            margin-bottom: 1.8rem;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-title {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 15px;
+        }
+
+        .company {
+            color: var(--color-text-secondary, #666);
+            font-size: 14px;
+        }
+
+        .job-date {
+            color: var(--color-text-tertiary, #999);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .job-description {
+            color: var(--color-text-secondary, #555);
+            font-size: 14px;
+            margin-top: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .job-description li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-text-tertiary, #999);
+        }
+
+        .project {
+            background: var(--color-background-secondary, #f9f9f9);
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--color-border-tertiary);
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 15px;
+            margin-bottom: 0.4rem;
+        }
+
+        .project-tech {
+            color: #0066cc;
+            font-size: 13px;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-description {
+            color: var(--color-text-secondary, #555);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .achievement {
+            color: var(--color-text-secondary, #555);
+            font-size: 14px;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .achievement:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .education {
+            margin-bottom: 1.2rem;
+        }
+
+        .education-title {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 15px;
+        }
+
+        .education-meta {
+            color: var(--color-text-secondary, #666);
+            font-size: 13px;
+            margin-top: 0.3rem;
+        }
+
+        .education-details {
+            color: var(--color-text-tertiary, #999);
+            font-size: 13px;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header-content h1 {
+                font-size: 24px;
+            }
+
+            .job-header {
+                flex-direction: column;
+            }
+
+            .job-date {
+                margin-top: 0.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Madabattula Uday Shankar</h1>
+                <p>Full Stack Developer | React & Node.js Specialist</p>
+                <div class="contact-links">
+                    <a href="tel:+916281911770">📱 +91 6281911770</a>
+                    <a href="mailto:madabattulaudayshankarinfo1@gmail.com">✉️ Email</a>
+                    <a href="https://linkedin.com/in/udayshankarmadabattula" target="_blank">LinkedIn</a>
+                    <a href="https://github.com/udayshankarmadabattula" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </header>
+
+        <section>
+            <h2>Professional Summary</h2>
+            <p class="summary-text">
+                Computer Science undergraduate (2026) experienced in building full-stack web applications using React, Node.js, and PostgreSQL. Interested in product development, frontend-backend integration, and building scalable digital experiences through close collaboration with designers and engineering teams.
+            </p>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Socket.io</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Vercel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Work Experience</h2>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Full Stack Engineering Intern</div>
+                        <div class="company">Alfido, Hyderabad (Virtual)</div>
+                    </div>
+                    <div class="job-date">June 2025 – Nov 2025</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Built full-stack web features using React, Node.js, and TypeScript with active code reviews</li>
+                        <li>Translated Figma mockups into responsive components, accelerating feature delivery by 20%</li>
+                        <li>Optimized PostgreSQL queries improving backend efficiency for analytics dashboards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Backend Development Intern</div>
+                        <div class="company">CodeTech, Bangalore (Virtual)</div>
+                    </div>
+                    <div class="job-date">Sept 2024 – Dec 2024</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Designed relational MySQL schemas for inventory system managing 100,000+ products</li>
+                        <li>Implemented Node.js/Express APIs with input validation and CI/CD pipelines</li>
+                        <li>Reduced API response times by 25% through backend optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">Web Development Intern</div>
+                        <div class="company">Edunet, Hyderabad (Virtual)</div>
+                    </div>
+                    <div class="job-date">June 2023 – Dec 2023</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Developed modular UI components saving internal teams 15 hours weekly</li>
+                        <li>Integrated external APIs and configured staging environments</li>
+                        <li>Displayed 50k+ interaction logs on dashboards without performance issues</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            
+            <div class="project">
+                <div class="project-title">Collaborative AI Product Workspace</div>
+                <div class="project-tech">React • TypeScript • Node.js • PostgreSQL • Socket.io • Vercel</div>
+                <div class="project-description">
+                    Full-stack workspace supporting real-time collaboration with Socket.io. Integrated OpenAI API for automated task summaries with end-to-end type safety using TypeScript.
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-title">Cross-Platform Team Workspace App</div>
+                <div class="project-tech">React Native • TypeScript • Node.js</div>
+                <div class="project-description">
+                    Mobile application built with React Native, translating web features into a fluid interface. Implemented complex navigation and global state management with secure Node.js API integration.
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-title">Interactive API Analytics Dashboard</div>
+                <div class="project-tech">React • JavaScript • Node.js • Postman</div>
+                <div class="project-description">
+                    Real-time API data visualization dashboard providing continuous monitoring. Optimized frontend rendering to maintain 60fps performance with complex datasets.
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education & Certifications</h2>
+            
+            <div class="education">
+                <div class="education-title">B.Tech in Computer Science & Engineering</div>
+                <div class="education-meta">Narayana Engineering College, Gudur, AP</div>
+                <div class="education-details">Sept 2023 – May 2026 • CGPA: 75%</div>
+                <div class="education-details">Data Structures, Databases, OS, Software Engineering</div>
+            </div>
+
+            <div class="education">
+                <div class="education-title">Diploma in Computer Science & Engineering</div>
+                <div class="education-meta">Audisankara Engineering College, Gudur, AP</div>
+                <div class="education-details">Aug 2020 – April 2023 • CGPA: 73.66%</div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 0.8rem;">Certifications</h3>
+                <div class="achievement">Full Stack Web Development Certification</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
